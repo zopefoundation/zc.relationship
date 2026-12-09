@@ -7,6 +7,52 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "zc.relationship"
+version = "3.1.dev0"
+description = "Zope 3 relationship index.  Precursor to zc.relation."
+license = "ZPL-2.1"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Gary Poster",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "ZODB3 >= 3.8dev",
+    "zope.app.container",
+    "zope.app.intid",
+    "zope.interface",
+    "zope.component",
+    "zope.app.keyreference",
+    "zope.location",
+    "zope.index",
+    "zc.relation >= 1.1",
+    "zope.app.testing",
+    "zope.app.component",
+    "zope.testing",
+]
+keywords = ["zope", "zope3"]
+
+[project.optional-dependencies]
+test = ["zope.app.folder"]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/zc.relationship"
+Issues = "https://github.com/zopefoundation/zc.relationship/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/zc.relationship/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["zc.relationship"]
@@ -29,3 +75,6 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["src/zc/relationship/README.rst", "src/zc/relationship/container.rst", "CHANGES.rst"]}
